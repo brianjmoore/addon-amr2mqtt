@@ -242,6 +242,16 @@ low as possible while still seeing results from your meter(s).
 Valid values are: 8, 32, 40, 48, 56, 64, 72, 80, 88, 96. Default is 72. See [here][rtlamr-configuration]
 for more information on rtlamr and this option.
 
+### Option: `rtl_device_index`
+
+When you have multiple RTL-SDR dongles plugged in, use this option to select which
+one to use. Set it to the 0-based index of the device you want (e.g. `0` for the
+first device, `1` for the second, etc.). If omitted, `rtl_tcp` will use the first
+available device.
+
+You can find the index of your devices by running `rtl_test` on the host and checking
+the output, or by looking at the order they appear in `dmesg` when plugged in.
+
 ## Home Assistant
 
 If you enable discovery then on start-up this add-on will send MQTT messages telling
